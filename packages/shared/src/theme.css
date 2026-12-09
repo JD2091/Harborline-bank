@@ -1,0 +1,42 @@
+/* ============================================================
+   THEME: the only place brand values live.
+   Approximates the public uipath.com look (orange on near-black/white,
+   clean sans-serif). PLACEHOLDER until Marketing supplies the official
+   kit: swap these tokens and the logo in Wordmark.tsx, nothing else.
+   ============================================================ */
+:root {
+  --brand: #fa4616;          /* UiPath orange (public site) */
+  --brand-ink: #ffffff;      /* text on --brand */
+  --bg: #0d1117;
+  --bg-2: #161b22;
+  --card: #1c222b;
+  --line: #2d3540;
+  --ink: #f5f7fa;
+  --muted: #a3acb9;
+  --good: #2bb673;
+  --bad: #e5484d;
+
+  /* Option colours: distinct from each other and readable over screen-share compression. */
+  --A: #fa4616;
+  --B: #2f80ed;
+  --C: #12a594;
+  --D: #a855f7;
+
+  --font: "Noto Sans", "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --radius: 14px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body, #root { height: 100%; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font); -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; cursor: pointer; }
+.mono { font-family: var(--mono); }
+.muted { color: var(--muted); }
+.kicker { text-transform: uppercase; letter-spacing: .12em; font-size: 13px; font-weight: 700; color: var(--brand); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+.accent { color: var(--brand); }
+.wordmark { font-weight: 800; letter-spacing: -.02em; }
+.wordmark b { color: var(--brand); }
+:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

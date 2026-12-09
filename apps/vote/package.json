@@ -1,0 +1,20 @@
+{
+  "name": "@pfl/vote",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5174",
+    "dev:mock": "vite --port 5174 --mode mock",
+    "build": "vite build",
+    "preview": "vite preview --port 5174"
+  },
+  "dependencies": {
+    "@pfl/shared": "*",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@uipath/coded-apps-dev": "1.0.0"
+  }
+}

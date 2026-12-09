@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<!--
+  CHEAT SHEET TEMPLATE. tools/cheatsheet.mjs fills in the session data from packages/content/src/story.ts.
+  The presenter build ships it as <presenter URL>/cheatsheet.html (see apps/presenter/vite.config.ts).
+  Edit the product guide, head-to-heads and links below; edit the rounds, lens and map in story.ts.
+  It contains every answer and needs no sign-in: share the link only at the close.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0f1e">
+<meta name="robots" content="noindex, nofollow">
+<title>Cheat Sheet · Product Fit Live · UiPath</title>
+<meta name="description" content="Pick the problem first, then the product. A field guide to choosing the right UiPath product.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0f1e;--panel:#141d3a;--line:#25305a;--ink:#eef1f8;--muted:#97a3c2;--accent:#fa4616;--accent2:#ffb38f;
+  --L0:#8aa0ff;--L1:#30a46c;--L2:#3cc4d8;--L3:#ff6a3d;--L4:#f2c230}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{background:radial-gradient(800px 500px at 100% -5%,#1d2a5a 0%,transparent 60%),radial-gradient(700px 500px at -20% 100%,#2a1730 0%,transparent 60%),var(--bg);background-attachment:fixed;color:var(--ink);font-family:Sora,system-ui,sans-serif;line-height:1.5;padding-bottom:env(safe-area-inset-bottom)}
+a{color:var(--accent2)}
+.mono{font-family:"IBM Plex Mono",monospace}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+.kicker{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:700;font-family:"IBM Plex Mono",monospace}
+h1{font-size:clamp(32px,7vw,58px);line-height:1.05;font-weight:800;letter-spacing:-.02em;margin-top:10px}
+h1 span{color:var(--accent)}
+h2{font-size:clamp(22px,4.5vw,32px);font-weight:800;letter-spacing:-.01em;line-height:1.15}
+.lead{color:var(--muted);font-size:clamp(15px,2.4vw,18px);margin-top:12px;max-width:62ch}
+section{padding:34px 0 10px}
+.sec-head{margin-bottom:16px}
+.sec-head p{color:var(--muted);font-size:14.5px;margin-top:6px}
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:rgba(10,15,30,.86);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding:10px 18px;scrollbar-width:none}
+nav .wrap::-webkit-scrollbar{display:none}
+nav a{flex:none;text-decoration:none;color:var(--muted);font-size:13px;font-weight:600;padding:7px 12px;border:1px solid var(--line);border-radius:999px;white-space:nowrap}
+nav a:hover,nav a.on{color:#0a0f1e;background:var(--accent);border-color:var(--accent)}
+/* hero */
+header{padding:34px 0 8px}
+.event{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.event span{font-size:12.5px;color:var(--ink);background:#121a36;border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+.tldr{margin-top:20px;border-left:4px solid var(--accent);background:#121a36;border-radius:0 14px 14px 0;padding:14px 16px;font-size:15.5px}
+.tldr b{color:var(--accent2)}
+/* lens */
+.lens{display:grid;gap:10px}
+.lq{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;background:linear-gradient(180deg,var(--panel),#111833);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.lq .n{font-family:"IBM Plex Mono",monospace;font-weight:600;color:#fff;background:var(--accent);border-radius:9px;width:34px;height:34px;display:grid;place-items:center;font-size:14px}
+.lq .q{font-weight:700;font-size:16px}
+.lq .a{color:var(--muted);font-size:14px;margin-top:4px}
+.lq .a b{color:var(--ink)}
+/* products */
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.filters button{font:inherit;font-size:12.5px;font-weight:600;color:var(--muted);background:#121a36;border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer}
+.filters button.on{color:#0a0f1e;background:var(--ink);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:12px}
+.pc{background:linear-gradient(180deg,var(--panel),#111833);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px;border-top:4px solid var(--lc)}
+.pc .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.pc h3{font-size:18px;font-weight:800;line-height:1.2}
+.pc .layer{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--lc);text-align:right;margin-top:3px;max-width:45%}
+.pc .tag{color:var(--accent2);font-size:14px;font-weight:600}
+.pc .lbl{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.pc ul{list-style:none;display:grid;gap:4px}
+.pc li{font-size:13.5px;padding-left:18px;position:relative;color:#d9def0}
+.pc .yes li::before{content:"✓";position:absolute;left:0;color:#5fd39a;font-weight:800}
+.pc .no{background:#0f1730;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13.5px;color:#d9def0}
+.pc .no b{color:#ffaaad}
+.pc .no .go{color:var(--ink);font-weight:700}
+.pc .docs{margin-top:auto;font-size:13px;font-weight:600;text-decoration:none}
+.pc .preview{font-size:10px;font-family:"IBM Plex Mono",monospace;color:#0a0f1e;background:var(--L4);border-radius:5px;padding:2px 6px;margin-left:6px;vertical-align:middle;letter-spacing:.05em}
+.pc.hide{display:none}
+/* versus */
+.vs{display:grid;gap:12px}
+.vc{background:#121a36;border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.vc h3{font-size:16px;font-weight:800;margin-bottom:10px}
+.vc table{width:100%;border-collapse:collapse;font-size:13.5px}
+.vc td{padding:8px 6px;border-top:1px solid var(--line);vertical-align:top}
+.vc td:first-child{color:var(--muted);width:52%}
+.vc td:last-child{font-weight:700;color:var(--ink)}
+.vc .tip{font-size:13px;color:var(--accent2);margin-top:10px}
+/* recap */
+details{background:linear-gradient(180deg,var(--panel),#111833);border:1px solid var(--line);border-radius:16px;margin-bottom:10px;overflow:hidden}
+summary{list-style:none;cursor:pointer;padding:14px 16px;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary .rn{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:12px;color:var(--accent);border:1px solid var(--accent);border-radius:8px;padding:4px 7px}
+summary .rt{font-weight:700;font-size:15px;line-height:1.3}
+summary .rt small{display:block;color:var(--muted);font-weight:400;font-size:12.5px}
+summary .chev{color:var(--muted);transition:transform .2s}
+details[open] summary .chev{transform:rotate(90deg)}
+.rb{padding:0 16px 16px;display:grid;gap:10px}
+.said{font-size:13.5px;color:#d9def0;border-left:3px solid var(--line);padding:2px 0 2px 12px;font-style:italic}
+.said b{color:var(--ink)}
+.said small{display:block;font-style:normal;color:var(--muted);font-size:12px;margin-top:2px}
+.fit{display:flex;gap:10px;align-items:center;background:rgba(48,164,108,.12);border:1px solid rgba(48,164,108,.45);border-radius:12px;padding:10px 12px}
+.fit .k{flex:none;width:30px;height:30px;border-radius:8px;background:#30a46c;color:#06150d;font-weight:800;display:grid;place-items:center}
+.fit b{font-size:14.5px}
+.fit .s{color:var(--muted);font-size:12.5px}
+.rb ul{list-style:none;display:grid;gap:6px}
+.rb li{font-size:13.5px;color:#d9def0;padding-left:16px;position:relative}
+.rb li::before{content:"•";position:absolute;left:2px;color:var(--accent)}
+.rb li b{color:var(--ink)}
+.twist{border:1px dashed #6b5a1c;background:rgba(242,194,48,.07);border-radius:12px;padding:10px 12px;font-size:13.5px}
+.twist .tl{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.14em;color:var(--L4);font-weight:600}
+.twist .ta{font-weight:700;color:var(--ink);margin-top:4px}
+.twist p{color:var(--muted);margin-top:2px}
+/* map */
+.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.lane{background:#121a36;border:1px solid var(--line);border-top:4px solid var(--lc);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.lane h3{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--lc)}
+.piece{background:#0f1730;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13.5px;font-weight:700}
+.piece small{display:block;color:var(--muted);font-weight:400;font-size:12px}
+.piece.tw{border-style:dashed;border-color:#6b5a1c}
+.piece.tw::before{content:"⚡ PLOT TWIST";display:block;font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.12em;color:var(--L4);font-weight:600}
+/* connect */
+.connect{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.cc{background:#121a36;border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.cc h3{font-size:16px;font-weight:800}
+.cc p{color:var(--muted);font-size:13.5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:700;font-size:14px;color:#fff;background:var(--accent);border-radius:12px;padding:11px 14px;margin-top:auto;border:0;cursor:pointer;font-family:inherit}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+footer{color:#5d6890;font-size:12px;text-align:center;padding:34px 18px 40px}
+@media print{nav,.filters,.connect{display:none}body{background:#fff;color:#000}details{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <div class="kicker" id="kicker">Product Fit Live · Cheat Sheet</div>
+  <h1>Pick the problem first.<br><span>Then the product.</span></h1>
+  <p class="lead" id="lead">Your take-home guide from today's session: the 5-question lens, when to use each UiPath product (and when not to), and a recap of every decision we made.</p>
+  <div class="event" id="event"></div>
+  <div class="tldr"><b>TL;DR:</b> Map the work before you automate it. Use the <b>least intelligent</b> option that solves the problem. Orchestrate the journey, not just the task. And prove it's safe before you scale.</div>
+</header>
+
+<nav><div class="wrap">
+  <a href="#lens">The lens</a><a href="#products">Product guide</a><a href="#versus">Head-to-heads</a><a href="#recap">Session recap</a><a href="#map">The map</a><a href="#connect">Connect</a>
+</div></nav>
+
+<main class="wrap">
+  <section id="lens">
+    <div class="sec-head"><div class="kicker">Start here</div><h2>The decision lens</h2><p>Five questions to ask before you pick any product.</p></div>
+    <div class="lens" id="lensList"></div>
+  </section>
+
+  <section id="products">
+    <div class="sec-head"><div class="kicker">Product guide</div><h2>Use it when… and when not to</h2><p>Each card says when a product fits, and what to reach for instead when it doesn't.</p></div>
+    <div class="filters" id="filters"></div>
+    <div class="grid" id="productGrid"></div>
+  </section>
+
+  <section id="versus">
+    <div class="sec-head"><div class="kicker">Commonly confused</div><h2>Head-to-heads</h2><p>The comparisons people ask about most.</p></div>
+    <div class="vs" id="vsList"></div>
+  </section>
+
+  <section id="recap">
+    <div class="sec-head"><div class="kicker">Session recap</div><h2 id="recapTitle">The decisions</h2><p>Tap a round to see the best fit, why it fit, and the plot twist.</p></div>
+    <div id="recapList"></div>
+  </section>
+
+  <section id="map">
+    <div class="sec-head"><div class="kicker">What we built</div><h2>The Map of Work</h2><p>Every piece the room picked, by layer. Dashed pieces arrived with a plot twist.</p></div>
+    <div class="map" id="mapList"></div>
+  </section>
+
+  <section id="connect">
+    <div class="sec-head"><div class="kicker">Keep going</div><h2>Stay connected</h2></div>
+    <div class="connect" id="connectList"></div>
+  </section>
+</main>
+
+<footer id="footer"></footer>
+
+<script>
+/* Session data from packages/content/src/story.ts, filled in by tools/cheatsheet.mjs. Do not edit here. */
+const DATA = /*STORY*/{}/*END*/;
+</script>
+<script>
+/* ================= EDIT THESE ================= */
+// Speaker LinkedIn profiles. Leave a value empty to hide that speaker.
+const SPEAKERS = [
+  ["Jeet Doshi", "https://www.linkedin.com/in/jeet-doshi-28408071/"],
+  ["Parth Doshi", "https://www.linkedin.com/in/parth-doshi-learning-by-doing/"],
+];
+const LINKS = { community: "https://community.uipath.com/" };
+/* ============================================== */
+
+// Layer index L matches story.layers: Map the work, Do the work, Connect & understand, Orchestrate, Trust & scale.
+const PRODUCTS = [
+  { L:0, name:"Cartographer", tag:"Map how work actually runs, exceptions included.",
+    yes:["The process isn't documented, or every team does it differently","You need an AS-IS map and a TO-BE design, with judgment calls captured","You want build-ready design documents (PDD + SDD) that developers and coding agents build from"],
+    no:"You need performance KPIs over time from system logs", go:"Process Mining",
+    docs:"https://docs.uipath.com/cartographer/standalone/latest/user-guide/introduction" },
+  { L:0, name:"Process Mining", tag:"Measure how a process performs, from event logs.",
+    yes:["The process runs in systems with event logs (loan, CRM, core platforms)","You need throughput, bottlenecks and conformance over time","You want to track whether a change actually improved things"],
+    no:"The knowledge lives in people's heads and documents", go:"Cartographer",
+    docs:"https://docs.uipath.com/process-mining/automation-cloud/latest" },
+  { L:1, name:"Delegate", tag:"A governed AI agent on your own desktop.",
+    yes:["One person's work across their own apps (email, CRM, portals, Excel)","The steps change from day to day","You'd rather describe, say or show the task than write a spec"],
+    no:"The same task runs identically for many people, at volume", go:"Unattended automation",
+    docs:"https://docs.uipath.com/delegate/standalone/latest/user-guide/introduction" },
+  { L:1, name:"Unattended automation", sub:"Robots + Orchestrator", tag:"Same steps, at scale, on a schedule.",
+    yes:["Identical, high-volume work shared across a team","Legacy or UI-only systems with no API","You need schedules, queues and retries"],
+    no:"The input is messy or the decision needs judgment", go:"an agent",
+    docs:"https://docs.uipath.com/orchestrator/automation-cloud/latest" },
+  { L:1, name:"Agent Builder", sub:"+ Autopilot", tag:"Low-code agents for judgment calls.",
+    yes:["Unstructured input: statements, receipts, emails, documents","Decisions that need reasons an auditor can read","Grounding in policies, with evaluation sets and guardrails"],
+    no:"The rules are fixed and an API exists", go:"API Workflows",
+    docs:"https://docs.uipath.com/agents/automation-cloud/latest" },
+  { L:1, name:"UiPath for Coding Agents", tag:"Build UiPath automations and agents from Claude Code, Cursor, Codex…",
+    yes:["Pro-code teams living in an IDE or terminal, with git and CI/CD","You want to scaffold, test and deploy via the uip CLI and UiPath skills","Building agents, workflows or flows from a plain-language prompt"],
+    no:"Business users who want a visual designer", go:"Studio Web / Agent Builder",
+    docs:"https://docs.uipath.com/coding-agents/standalone/latest/user-guide/overview" },
+  { L:2, name:"IXP", sub:"Document processing", tag:"Read messy documents, and check only what the model isn't sure about.",
+    yes:["Packets of PDFs, scans and photos in many layouts","You need confidence scores and people validating the uncertain fields","Every extracted value must trace back to the page it came from"],
+    no:"The input is free-text email or chat", go:"IXP Communications Mining",
+    docs:"https://docs.uipath.com/ixp/automation-cloud/latest" },
+  { L:2, name:"IXP Communications Mining", tag:"Understand email and message traffic at volume.",
+    yes:["High volumes of free-text emails or messages","You need to classify each request and extract fields such as a loan number","Agents draft the replies and a person approves them"],
+    no:"The input is a packet of forms and statements", go:"IXP document processing",
+    docs:"https://docs.uipath.com/ixp/automation-cloud/latest/cm-user-guide/introduction-to-uipath-communication-mining" },
+  { L:2, name:"Integration Service", sub:"+ API Workflows", tag:"Fixed rules + an API = a plain workflow.",
+    yes:["The rules are deterministic (sync, thresholds, routing)","The systems have APIs or Integration Service connectors","You need fast, cheap, easy-to-audit system-to-system steps"],
+    no:"Free-text input or reasoning is involved", go:"an agent that calls this workflow as a tool",
+    docs:"https://docs.uipath.com/integration-service/automation-cloud/latest" },
+  { L:2, name:"Coded apps + Data Fabric", tag:"One governed view of the customer that apps, agents and automations share.",
+    yes:["Every team calls the same three systems for the same customer","You need one trusted record of a customer or loan, kept in sync with the source systems","Apps, agents and automations should share the same governed records"],
+    no:"You only need to copy fields between systems on fixed rules", go:"Integration Service + API Workflows",
+    docs:"https://docs.uipath.com/data-fabric/automation-cloud/latest" },
+  { L:3, name:"Maestro", sub:"BPMN", tag:"Long-running journeys: agents, robots and people together.",
+    yes:["An end-to-end process that runs for days or weeks","Human tasks, SLAs, escalations and a full audit trail","The business wants to read and change the process model"],
+    no:"A dev-built orchestration of APIs and agents, or a chat assistant", go:"Maestro Flow",
+    docs:"https://docs.uipath.com/maestro/automation-cloud/latest" },
+  { L:3, name:"Maestro Flow", preview:true, tag:"Visual, developer-friendly orchestration of APIs, agents and connectors.",
+    yes:["Technical builders chaining agents, connectors and API workflows","Fast iteration from prototype to production","Chat assistants, also built from coding agents"],
+    no:"A business-owned journey full of human steps and SLAs", go:"Maestro (BPMN)",
+    docs:"https://docs.uipath.com/maestro/automation-cloud/latest/user-guide/what-is-flow" },
+  { L:4, name:"AI Trust Layer", tag:"Govern every model call.",
+    yes:["You must show which model saw which data","Usage, audit logs and AI governance policies in one place","Bring your own LLM subscription, e.g. via your cloud provider"],
+    no:"You're relying on the vendor's word that it's safe", go:"the Trust Layer audit trail",
+    docs:"https://docs.uipath.com/automation-cloud/automation-cloud/latest/admin-guide/about-ai-trust-layer" },
+  { L:4, name:"Automation Ops governance", tag:"Rules enforced before anything ships.",
+    yes:["Agents must meet design limits before they can be published","Human escalation, guardrails and model access controlled per tenant","Central control of Delegate and Cartographer settings"],
+    no:"Governance is a PDF that nobody enforces", go:"a deployed policy",
+    docs:"https://docs.uipath.com/automation-ops/automation-cloud/latest/user-guide/governance-intro" },
+  { L:4, name:"Test Cloud", sub:"+ Delegate for Testing", tag:"Automations are software. Test them like software.",
+    yes:["System upgrades keep breaking your automations","Manual test cases live in a spreadsheet: Delegate for Testing runs them on a desktop and publishes the results to Test Manager","Self-healing tests adapt to UI changes instead of failing"],
+    no:"Your plan is to test in production", go:"Test Cloud",
+    docs:"https://docs.uipath.com/delegate/standalone/latest/user-guide/delegate-for-testing-overview" }
+];
+
+const VERSUS = [
+  { t:"Cartographer vs Process Mining vs Task Mining",
+    rows:[["The knowledge is in people's heads and documents","Cartographer"],["You need performance from system event logs","Process Mining"],["You need to see what people click on their desktops","Task Mining"]],
+    tip:"Map it first (Cartographer), then measure it (Process Mining)." },
+  { t:"Delegate vs an agent vs a robot",
+    rows:[["One person, their desktop, steps change daily","Delegate"],["A shared workload that needs judgment","Agent (Agent Builder / coded)"],["A shared workload with identical steps","Unattended robot"]],
+    tip:"Ask first: whose work is it, and does it change every day?" },
+  { t:"Workflow vs agent",
+    rows:[["Fixed rules + an API is available","Integration Service + API Workflow"],["Unstructured input + decisions need reasons","Agent"],["Both: rules for the routine, judgment for the exceptions","Workflow that hands off to an agent"]],
+    tip:"Ask: what's the least intelligent option that still solves the problem?" },
+  { t:"Documents vs emails",
+    rows:[["Forms, statements, IDs, pay stubs in many layouts","IXP document processing"],["Free-text borrower emails and messages","IXP Communications Mining"],["A reply needs drafting from what was extracted","An agent, with a person approving"]],
+    tip:"Ask: is the input a document to read, or a conversation to understand?" },
+  { t:"Integration Service vs Data Fabric",
+    rows:[["Keep a field in sync across systems on fixed rules","Integration Service + API Workflows"],["One trusted customer and loan record that everything shares","Coded apps + Data Fabric"]],
+    tip:"Sync moves data between systems. Data Fabric gives everyone the same governed record." },
+  { t:"Maestro vs Maestro Flow",
+    rows:[["Business-owned journey with people, SLAs and audit","Maestro (BPMN)"],["Developer-built orchestration of APIs, agents and connectors","Maestro Flow"],["Chat assistant shipped fast, built with coding agents","Maestro Flow"]],
+    tip:"Not sure? UiPath's guide 'Choosing a Maestro modeler' walks through it.", link:"https://docs.uipath.com/maestro/automation-cloud/latest/user-guide/choosing-a-maestro-modeler" }
+];
+
+const LAYER_COL = ["var(--L0)", "var(--L1)", "var(--L2)", "var(--L3)", "var(--L4)"];
+const LAYERS = DATA.layers || ["Map the work", "Do the work", "Connect & understand", "Orchestrate", "Trust & scale"];
+const ROUNDS = DATA.rounds || [];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const strip = s => String(s).replace(/<[^>]+>/g, "");
+const $ = s => document.querySelector(s);
+
+/* header + footer */
+if (DATA.company) {
+  $("#lead").textContent = `Your take-home guide from today's session: the 5-question lens, when to use each UiPath product (and when not to), and a recap of every decision we made for ${DATA.company.name}.`;
+  $("#footer").innerHTML = `${esc(DATA.company.disclaimer)}<br>Product details reflect UiPath announcements and docs at the time of the session, and some features are in preview. Always check the official docs.`;
+}
+if (DATA.event) {
+  $("#kicker").textContent = `${DATA.event.name} · Cheat Sheet`;
+  $("#event").innerHTML = [DATA.event.region, DATA.event.date, DATA.event.speakers].filter(Boolean).map(s => `<span>${esc(s)}</span>`).join("");
+}
+
+/* lens */
+$("#lensList").innerHTML = (DATA.lens || []).map((l, i) =>
+  `<div class="lq"><div class="n">Q${i + 1}</div><div><div class="q">${esc(l.q)}</div><div class="a">${l.a}</div></div></div>`).join("");
+
+/* products */
+let filter = -1;
+function drawProducts() {
+  $("#filters").innerHTML = [["All", -1], ...LAYERS.map((n, i) => [n, i])]
+    .map(([n, i]) => `<button class="${filter === i ? "on" : ""}" data-f="${i}">${esc(n)}</button>`).join("");
+  $("#productGrid").innerHTML = PRODUCTS.map(p => `
+    <article class="pc ${filter !== -1 && filter !== p.L ? "hide" : ""}" style="--lc:${LAYER_COL[p.L]}">
+      <div class="top"><div><h3>${esc(p.name)}${p.preview ? '<span class="preview">PREVIEW</span>' : ""}</h3>${p.sub ? `<div style="color:var(--muted);font-size:12.5px">${esc(p.sub)}</div>` : ""}</div><div class="layer">${esc(LAYERS[p.L])}</div></div>
+      <div class="tag">${esc(p.tag)}</div>
+      <div><div class="lbl">Use it when</div><ul class="yes">${p.yes.map(y => `<li>${esc(y)}</li>`).join("")}</ul></div>
+      <div class="no"><b>Not when:</b> ${esc(p.no)} → <span class="go">${esc(p.go)}</span></div>
+      <a class="docs" href="${p.docs}" target="_blank" rel="noopener">Official docs →</a>
+    </article>`).join("");
+  document.querySelectorAll("#filters button").forEach(b => b.onclick = () => { filter = +b.dataset.f; drawProducts(); });
+}
+drawProducts();
+
+/* versus */
+$("#vsList").innerHTML = VERSUS.map(v => `<div class="vc"><h3>${esc(v.t)}</h3><table>${v.rows.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join("")}</table>
+  <div class="tip">💡 ${esc(v.tip)}${v.link ? ` <a href="${v.link}" target="_blank" rel="noopener">Read it →</a>` : ""}</div></div>`).join("");
+
+/* recap (story text may contain <b>/<span> markup; it comes from our own story.ts) */
+if (DATA.company) $("#recapTitle").textContent = `The ${ROUNDS.length} decisions for ${DATA.company.name}`;
+$("#recapList").innerHTML = ROUNDS.map((r, i) => `
+  <details>
+    <summary><span class="rn">R${i + 1}</span><span class="rt">${esc(r.title)}<small>${esc(r.stage)} · ${esc(strip(r.question))}</small></span><span class="chev">›</span></summary>
+    <div class="rb">
+      <div class="said">“${r.quote}”<small>${esc(r.who)}</small></div>
+      <div class="fit"><span class="k">✓</span><div><div class="mono" style="font-size:10.5px;letter-spacing:.14em;color:#8ce3b6">BEST FIT</div><b>${esc(r.best.l)}</b><div class="s">${esc(r.best.s)}</div></div></div>
+      <ul>${r.why.map(w => `<li>${w}</li>`).join("")}</ul>
+      <div class="twist"><div class="tl">⚡ PLOT TWIST</div><p>${esc(r.twist.p)}</p><div class="ta">→ ${esc(r.twist.a)}</div><p>${esc(r.twist.d)}</p></div>
+    </div>
+  </details>`).join("");
+
+/* map of work */
+$("#mapList").innerHTML = LAYERS.map((L, li) => {
+  const pieces = ROUNDS.flatMap(r => r.pieces.filter(p => p.L === li));
+  return `<div class="lane" style="--lc:${LAYER_COL[li]}"><h3>${esc(L)}</h3>${pieces.map(p => `<div class="piece${p.tw ? " tw" : ""}">${esc(p.n)}<small>${esc(p.s)}</small></div>`).join("")}</div>`;
+}).join("");
+
+/* connect */
+const people = SPEAKERS.filter(p => p[1]);
+$("#connectList").innerHTML =
+  (people.length ? `<div class="cc"><h3>Connect with the speakers</h3><p>Questions about today's session? Reach out.</p>
+    <div class="btns">${people.map(p => `<a class="btn" href="${p[1]}" target="_blank" rel="noopener">in · ${esc(p[0])}</a>`).join("")}</div></div>` : "") +
+  `<div class="cc"><h3>UiPath Community</h3><p>Join a chapter for meetups, workshops and the next session.</p><a class="btn" href="${LINKS.community}" target="_blank" rel="noopener">Join the community →</a></div>
+   <div class="cc"><h3>Go deeper</h3><p>Hands-on courses on everything in this guide.</p><div class="btns"><a class="btn ghost" href="https://academy.uipath.com" target="_blank" rel="noopener">UiPath Academy</a><a class="btn ghost" href="https://docs.uipath.com" target="_blank" rel="noopener">UiPath Docs</a></div></div>
+   <div class="cc"><h3>Keep a copy</h3><p>Save this page as a PDF, with every round expanded.</p><button class="btn ghost" onclick="print()">Print / save as PDF</button></div>`;
+
+/* print with every round open */
+let opened = [];
+addEventListener("beforeprint", () => { opened = [...document.querySelectorAll("details:not([open])")]; opened.forEach(d => d.open = true); });
+addEventListener("afterprint", () => opened.forEach(d => d.open = false));
+
+/* highlight nav on scroll */
+const navLinks = [...document.querySelectorAll("nav a")];
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) navLinks.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
+}), { rootMargin: "-40% 0px -55% 0px" });
+document.querySelectorAll("main section").forEach(s => io.observe(s));
+</script>
+</body>
+</html>

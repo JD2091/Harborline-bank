@@ -1,0 +1,16 @@
+{
+  "name": "@pfl/shared",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./theme.css": "./src/theme.css",
+    "./uipath-logo.svg": "./src/uipath-logo.svg"
+  },
+  "dependencies": {
+    "@uipath/uipath-typescript": "1.8.7"
+  }
+}

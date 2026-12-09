@@ -1,0 +1,35 @@
+{
+  "docVersion": "1.0.0",
+  "resource": {
+    "name": "presenter",
+    "kind": "app",
+    "type": "Coded",
+    "apiVersion": "apps.uipath.com/v1",
+    "projectKey": "0b38857c-ffb0-4733-a0a6-ecfc13142f7c",
+    "isOverridable": true,
+    "dependencies": [
+      {
+        "kind": "package",
+        "name": "presenter"
+      }
+    ],
+    "runtimeDependencies": [],
+    "folders": [
+      {
+        "fullyQualifiedName": "solution_folder"
+      }
+    ],
+    "spec": {
+      "name": "presenter",
+      "version": "1.0.0",
+      "routingName": "default-app",
+      "package": {
+        "key": "f5d40d96-3c02-4944-960c-964f47edf226"
+      },
+      "runtimeAuthMode": "user"
+    },
+    "locks": [],
+    "key": "0caa232a-f6a6-4eed-9dd6-5a4aca7b74b3",
+    "files": []
+  }
+}

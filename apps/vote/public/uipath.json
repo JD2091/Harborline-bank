@@ -1,0 +1,11 @@
+{
+  "orgName": "<org>",
+  "tenantName": "<tenant>",
+  "baseUrl": "https://cloud.uipath.com",
+  "scope": "OR.Execution DataFabric.Data.Read DataFabric.Data.Write",
+  "access": [
+    { "resource": "entity", "key": "PflSession", "mode": "all" },
+    { "resource": "entity", "key": "PflVote", "mode": "session" },
+    { "resource": "entity", "key": "PflPlayer", "mode": "session" }
+  ]
+}

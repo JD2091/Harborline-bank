@@ -1,0 +1,23 @@
+{
+  "docVersion": "1.0.0",
+  "resource": {
+    "name": "vote",
+    "kind": "package",
+    "apiVersion": "orchestrator.uipath.com/v1",
+    "projectKey": "9a123792-0a28-4da4-addd-76eb154ecfea",
+    "isOverridable": true,
+    "dependencies": [],
+    "runtimeDependencies": [],
+    "folders": [
+      {
+        "fullyQualifiedName": "solution_folder"
+      }
+    ],
+    "spec": {
+      "name": "vote"
+    },
+    "locks": [],
+    "key": "ec03ce4b-b0c2-44c9-a452-fe91b26e2276",
+    "files": []
+  }
+}

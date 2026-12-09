@@ -1,0 +1,35 @@
+{
+  "docVersion": "1.0.0",
+  "resource": {
+    "name": "vote",
+    "kind": "app",
+    "type": "Coded",
+    "apiVersion": "apps.uipath.com/v1",
+    "projectKey": "9a123792-0a28-4da4-addd-76eb154ecfea",
+    "isOverridable": true,
+    "dependencies": [
+      {
+        "kind": "package",
+        "name": "vote"
+      }
+    ],
+    "runtimeDependencies": [],
+    "folders": [
+      {
+        "fullyQualifiedName": "solution_folder"
+      }
+    ],
+    "spec": {
+      "name": "vote",
+      "version": "1.0.0",
+      "routingName": "default-app",
+      "package": {
+        "key": "ec03ce4b-b0c2-44c9-a452-fe91b26e2276"
+      },
+      "runtimeAuthMode": "user"
+    },
+    "locks": [],
+    "key": "70990990-f7fb-47b5-b554-00dc1afe0cd4",
+    "files": []
+  }
+}

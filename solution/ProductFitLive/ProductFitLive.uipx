@@ -1,0 +1,22 @@
+{
+  "DocVersion": "1.0.0",
+  "StudioMinVersion": "2025.10.0",
+  "SolutionId": "2efee0b9-ddd1-4190-ad77-f808d40b1453",
+  "Projects": [
+    {
+      "Type": "Entity",
+      "ProjectRelativePath": "PflEntities/project.uiproj",
+      "Id": "01bb312b-7f0b-4327-88e7-5f20b8f8c645"
+    },
+    {
+      "Type": "AppV2",
+      "ProjectRelativePath": "vote/project.uiproj",
+      "Id": "9a123792-0a28-4da4-addd-76eb154ecfea"
+    },
+    {
+      "Type": "AppV2",
+      "ProjectRelativePath": "presenter/project.uiproj",
+      "Id": "0b38857c-ffb0-4733-a0a6-ecfc13142f7c"
+    }
+  ]
+}

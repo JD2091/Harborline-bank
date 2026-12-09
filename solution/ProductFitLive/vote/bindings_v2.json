@@ -1,0 +1,62 @@
+{
+  "version": "2.0",
+  "resources": [
+    {
+      "resource": "entity",
+      "key": "PflSession",
+      "value": {
+        "name": {
+          "defaultValue": "PflSession",
+          "isExpression": false,
+          "displayName": "Name"
+        },
+        "folderPath": {
+          "defaultValue": ".",
+          "isExpression": false,
+          "displayName": "Folder Path"
+        }
+      },
+      "metadata": {
+        "BindingsVersion": "2.2"
+      }
+    },
+    {
+      "resource": "entity",
+      "key": "PflVote",
+      "value": {
+        "name": {
+          "defaultValue": "PflVote",
+          "isExpression": false,
+          "displayName": "Name"
+        },
+        "folderPath": {
+          "defaultValue": ".",
+          "isExpression": false,
+          "displayName": "Folder Path"
+        }
+      },
+      "metadata": {
+        "BindingsVersion": "2.2"
+      }
+    },
+    {
+      "resource": "entity",
+      "key": "PflPlayer",
+      "value": {
+        "name": {
+          "defaultValue": "PflPlayer",
+          "isExpression": false,
+          "displayName": "Name"
+        },
+        "folderPath": {
+          "defaultValue": ".",
+          "isExpression": false,
+          "displayName": "Folder Path"
+        }
+      },
+      "metadata": {
+        "BindingsVersion": "2.2"
+      }
+    }
+  ]
+}

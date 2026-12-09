@@ -1,0 +1,23 @@
+{
+  "docVersion": "1.0.0",
+  "resource": {
+    "name": "presenter",
+    "kind": "package",
+    "apiVersion": "orchestrator.uipath.com/v1",
+    "projectKey": "0b38857c-ffb0-4733-a0a6-ecfc13142f7c",
+    "isOverridable": true,
+    "dependencies": [],
+    "runtimeDependencies": [],
+    "folders": [
+      {
+        "fullyQualifiedName": "solution_folder"
+      }
+    ],
+    "spec": {
+      "name": "presenter"
+    },
+    "locks": [],
+    "key": "f5d40d96-3c02-4944-960c-964f47edf226",
+    "files": []
+  }
+}

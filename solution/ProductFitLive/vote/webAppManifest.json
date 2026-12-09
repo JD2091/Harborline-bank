@@ -1,0 +1,10 @@
+{
+  "type": "Coded",
+  "solutionResourceSubType": "Coded",
+  "config": {
+    "isCompiled": true,
+    "isActionApp": false,
+    "bundlePath": "source/dist"
+  },
+  "projectId": "f853c17e-46bf-4511-b6c3-8993e14ad1a6"
+}
