@@ -8,7 +8,7 @@ import {
 } from "@pfl/shared";
 import { story } from "@pfl/content";
 import { Stage } from "./views";
-import { BE, VOTE_SECS } from "./setup";
+import { BE, cfg, VOTE_SECS } from "./setup";
 
 const ROUNDS = story.rounds;
 const SCREENS = buildScreens(ROUNDS.length);
@@ -21,7 +21,7 @@ function loadPersisted(): Persisted {
   try { return { ...base, ...JSON.parse(localStorage.getItem(LSK) ?? "null") }; } catch { return base; }
 }
 
-export type Mode = "signin" | "connecting" | "live" | "degraded" | "manual" | "offline";
+export type Mode = "signin" | "connecting" | "live" | "demo" | "degraded" | "manual" | "offline";
 
 export interface Derived {
   cur: Cursor;
@@ -54,7 +54,7 @@ export function App() {
   useEffect(() => { const t = setInterval(() => setTick((x) => x + 1), 1000); return () => clearInterval(t); }, []);
 
   const toastT = useRef<ReturnType<typeof setTimeout>>(undefined);
-  const toast = useCallback((m: string) => { setToastMsg(m); clearTimeout(toastT.current); toastT.current = setTimeout(() => setToastMsg(""), 2800); }, []);
+  const toast = useCallback((m: string, ms = 2800) => { setToastMsg(m); clearTimeout(toastT.current); toastT.current = setTimeout(() => setToastMsg(""), ms); }, []);
 
   const ok = !!auth?.ok;
   const epoch = ok ? BE.epoch() : ps.epoch;
@@ -66,7 +66,8 @@ export function App() {
       if (!a.ok) return;
       // A new epoch on the server (reset from another laptop, or first run) invalidates local round windows.
       if (psRef.current.epoch !== BE.epoch()) setPs((p) => ({ ...p, epoch: BE.epoch(), windows: {}, voteSeq: {}, manual: {} }));
-      toast(BE.kind === "mock" ? "Test mode: open the vote app with ?backend=mock in other tabs" : "Signed in. LIVE");
+      if (cfg.demo) toast("Demo mode: a simulated audience joins and votes. Press → to step through.", 6000);
+      else toast(BE.kind === "mock" ? "Test mode: open the vote app with ?backend=mock in other tabs" : "Signed in. LIVE");
     }).catch((e: Error) => { setInitFailed(true); toast("Can't reach Data Fabric. Manual mode. " + (e?.message ?? "")); });
   }, [toast]);
   useEffect(connect, [connect]);
@@ -88,6 +89,18 @@ export function App() {
     return () => { u1(); u2(); u3(); };
   }, [ok]);
 
+  /* ---------- demo: simulated audience (?demo) ---------- */
+  const openedAt = roundNow ? ps.windows[roundNow.id]?.openedAt : undefined;
+  useEffect(() => {
+    if (!ok || !cfg.demo) return;
+    BE.startAudience?.(cfg.demo.audience, 12000);
+  }, [ok, epoch]);
+  useEffect(() => {
+    if (!ok || !cfg.demo || !roundNow || phase !== "vote" || openedAt === undefined) return;
+    BE.simulateRound?.(roundNow.id, roundNow.correct, VOTE_SECS * 1000);
+  }, [ok, roundNow, phase, openedAt, epoch]);
+  useEffect(() => () => BE.stopSimulation?.(), []);
+
   const finale = screen.t === "map" || screen.t === "leaders" || screen.t === "close";
   useEffect(() => {
     if (!ok || !finale) return;
@@ -96,7 +109,7 @@ export function App() {
 
   /* ---------- derived ---------- */
   const live = ps.live && ok;
-  const mode: Mode = initFailed ? "offline" : !auth ? "connecting" : !ok ? "signin" : !ps.live ? "manual" : health === "degraded" ? "degraded" : "live";
+  const mode: Mode = initFailed ? "offline" : !auth ? "connecting" : !ok ? "signin" : !ps.live ? "manual" : health === "degraded" ? "degraded" : cfg.demo ? "demo" : "live";
   const revealed = revealedRounds(cur, ROUNDS.length);
 
   const countsCache = useMemo(() => {

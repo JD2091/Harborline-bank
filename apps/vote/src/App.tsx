@@ -3,18 +3,13 @@
    and never imports story content. */
 import { useCallback, useEffect, useRef, useState } from "react";
 import logo from "@pfl/shared/uipath-logo.svg";
-import { cleanNick, createVoterBackend, KEYS, loadConfig, nickError, type Choice, type PublicState } from "@pfl/shared";
+import { cleanNick, createVoterBackend, KEYS, loadConfig, nickError, randomNick, type Choice, type PublicState } from "@pfl/shared";
 
 const cfg = loadConfig();
 const BE = createVoterBackend(cfg);
 const LS = "pfl-voter-" + BE.sessionId;
 const PRIVACY_URL = (import.meta.env.VITE_PFL_PRIVACY_URL as string | undefined) ?? "https://www.uipath.com/legal/privacy-policy";
 const RETENTION = (import.meta.env.VITE_PFL_RETENTION_DAYS as string | undefined) ?? "30";
-
-const ADJ = ["Turbo", "Agentic", "Bullish", "Prime", "Express", "Fearless", "Midnight", "Golden", "Rapid", "Chill", "Sharp", "Compound", "Liquid", "Steady"];
-const NOUN = ["Teller", "Ledger", "Underwriter", "Auditor", "Vault", "Wire", "Escrow", "Mortgage", "Rate Lock", "Bot", "Architect", "Analyst", "Blue Chip", "Dividend"];
-const pick = <T,>(a: T[]) => a[Math.floor(Math.random() * a.length)];
-const randomNick = () => `${pick(ADJ)} ${pick(NOUN)}`;
 
 interface Me { nick: string; joined: boolean; epoch?: number; votes: Record<string, Choice>; correct: Record<string, Choice> }
 function loadMe(): Me {

@@ -45,6 +45,14 @@ export function nickError(s: string): string | null {
   return null;
 }
 
+/* Random nickname suggestions: the vote app's 🎲 button and the demo's simulated audience. */
+const ADJ = ["Turbo", "Agentic", "Bullish", "Prime", "Express", "Fearless", "Midnight", "Golden", "Rapid", "Chill", "Sharp", "Compound", "Liquid", "Steady"];
+const NOUN = ["Teller", "Ledger", "Underwriter", "Auditor", "Vault", "Wire", "Escrow", "Mortgage", "Rate Lock", "Bot", "Architect", "Analyst", "Blue Chip", "Dividend"];
+const pick = <T,>(a: readonly T[], rand: () => number) => a[Math.min(a.length - 1, Math.floor(rand() * a.length))];
+export function randomNick(rand: () => number = Math.random): string {
+  return `${pick(ADJ, rand)} ${pick(NOUN, rand)}`;
+}
+
 /** What the presenter shows: the nickname, or "Guest 1a2b" if it is empty or blocked. */
 export function displayNick(nick: string, deviceId: string): string {
   const n = cleanNick(nick);

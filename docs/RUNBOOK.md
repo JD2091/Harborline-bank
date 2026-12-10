@@ -1,5 +1,8 @@
 # Event-day runbook (virtual, Zoom/Teams)
 
+## Any time
+- To show someone how it works without a live session, send them `<presenter URL>/?demo`. It runs with a simulated audience in their browser, needs no sign-in, and never touches the live session data. The cheat sheet link is different: it contains every answer, so keep it until the close.
+
 ## The day before
 - [ ] Deploy the presenter and vote apps from the frozen commit (Solution). Do a dress rehearsal with 3+ colleagues on phone and desktop, and at least one on mobile data.
 - [ ] Prepare a **native Zoom/Teams poll** for each round (A–D) as the manual fallback.

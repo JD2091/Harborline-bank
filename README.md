@@ -59,6 +59,22 @@ docs/               tenant admin request (ADMIN-SETUP.md) and event-day runbook 
 
 ---
 
+## Watch the demo (no install, no sign-in)
+
+Add `?demo` to the presenter URL to run the whole story with a **simulated audience**:
+
+```
+https://csamerhub.staging.uipath.host/harborline-presenter/?demo
+```
+
+- On the title slide, about 30 simulated attendees join over a few seconds. The badge shows **▶ DEMO**.
+- On each vote step, their votes arrive over the countdown. Most pick the best fit, but not all, so the reveal, room score, map and leaderboard work as in a live session.
+- Press **→** to step through and **?** for the keys. **S** adds a burst of 40 extra votes. **X X** starts over. `?demo=60` sets the audience size (5–200).
+- Everything stays in your browser. No sign-in, nothing is sent to UiPath, and the live session is never touched.
+- The QR code and vote link on the title slide are the real ones. They don't feed the demo; they're there so the screen looks the way it does on the day.
+
+Anyone with the link can open it, so it's safe to share with colleagues at any time. Don't share the cheat sheet link the same way, because it contains every answer.
+
 ## Try it locally (no UiPath tenant needed)
 
 Mock mode runs the whole session in one browser. Browser `localStorage` stands in for Data Fabric.

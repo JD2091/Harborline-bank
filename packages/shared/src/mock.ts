@@ -3,6 +3,8 @@
    presenter and several vote tabs with ?backend=mock to rehearse. */
 import { getDeviceId, HealthTracker, poll, type PresenterBackend, type Unsub, type VoterBackend } from "./backend";
 import { KEYS, type AuthState, type Choice, type PlayerRecord, type PublicState, type VoteRecord } from "./types";
+import { makeAudience, pickChoice, seededRandom, voteDelays, type SimVoter } from "./simulate";
+import { DEMO_AUDIENCE } from "./config";
 
 interface Db { epoch: number; state: PublicState | null; votes: VoteRecord[]; players: PlayerRecord[]; seq: number }
 
@@ -15,9 +17,18 @@ const write = (sid: string, d: Db) => localStorage.setItem(key(sid), JSON.string
 const mutate = (sid: string, f: (d: Db) => void) => { const d = read(sid); f(d); write(sid, d); };
 const rid = (d: Db) => "m" + (++d.seq).toString(36);
 
+/** The simulated audience of an epoch. Seeded by the epoch, so it is the same after a reload;
+ *  voters are drawn in order, so a bigger n (the S key) keeps the same first voters. */
+const audienceOf = (n: number, epoch: number): SimVoter[] => makeAudience(n, seededRandom(epoch * 7919 + 17));
+
 export class MockPresenter implements PresenterBackend {
   readonly kind = "mock" as const;
   private health = new HealthTracker();
+  /* Demo simulation state (see startAudience / simulateRound). */
+  private timers = new Set<ReturnType<typeof setTimeout>>();
+  private size = DEMO_AUDIENCE.default;
+  private audienceEpoch = -1;
+  private roundsDone = new Set<string>();
   constructor(readonly sessionId: string) {}
   async init(): Promise<AuthState> { return { signedIn: true, ok: true, user: "mock presenter" }; }
   epoch() { return read(this.sessionId).epoch; }
@@ -35,7 +46,7 @@ export class MockPresenter implements PresenterBackend {
     return poll(async () => { const d = read(this.sessionId); cb(d.players.filter((p) => p.epoch === d.epoch)); }, { intervalMs: () => 700 });
   }
   onHealth(cb: Parameters<PresenterBackend["onHealth"]>[0]) { return this.health.on(cb); }
-  async reset() { let e = 0; mutate(this.sessionId, (d) => { e = ++d.epoch; }); return e; }
+  async reset() { this.stopSimulation(); let e = 0; mutate(this.sessionId, (d) => { e = ++d.epoch; }); return e; }
   async purgeOldEpochs() {
     let n = 0;
     mutate(this.sessionId, (d) => {
@@ -49,14 +60,63 @@ export class MockPresenter implements PresenterBackend {
   async simulate(roundId: string, n: number) {
     const now = Date.now();
     mutate(this.sessionId, (d) => {
-      for (let i = 0; i < n; i++) {
-        const deviceId = "sim" + i.toString().padStart(9, "0");
-        if (!d.players.some((p) => p.deviceId === deviceId && p.epoch === d.epoch))
-          d.players.push({ id: rid(d), sessionId: this.sessionId, epoch: d.epoch, deviceId, nick: "Sim " + (i + 1), serverTs: now });
+      for (const { deviceId, nick } of audienceOf(n, d.epoch)) {
+        this.addPlayer(d, deviceId, nick, now);
         const choice = KEYS[Math.floor(Math.random() * 4)];
-        d.votes.push({ id: rid(d), sessionId: this.sessionId, epoch: d.epoch, roundId, deviceId, nick: "Sim " + (i + 1), choice, serverTs: now + Math.floor(Math.random() * 8000) });
+        d.votes.push({ id: rid(d), sessionId: this.sessionId, epoch: d.epoch, roundId, deviceId, nick, choice, serverTs: now + Math.floor(Math.random() * 8000) });
       }
     });
+  }
+
+  /* ---------- demo: a simulated audience that joins and votes over time ---------- */
+  startAudience(n: number, spreadMs: number) {
+    this.size = n;
+    const d0 = read(this.sessionId), epoch = d0.epoch;
+    if (this.audienceEpoch === epoch) return;
+    this.audienceEpoch = epoch;
+    const joined = new Set(d0.players.filter((p) => p.epoch === epoch).map((p) => p.deviceId));
+    for (const v of audienceOf(n, epoch)) {
+      if (joined.has(v.deviceId)) continue; // joined before a reload
+      this.later(Math.round(400 + spreadMs * Math.pow(Math.random(), 1.3)), epoch, () =>
+        mutate(this.sessionId, (d) => this.addPlayer(d, v.deviceId, v.nick, Date.now())));
+    }
+  }
+
+  simulateRound(roundId: string, correct: Choice, windowMs: number) {
+    const d0 = read(this.sessionId), epoch = d0.epoch, key = epoch + ":" + roundId;
+    if (this.roundsDone.has(key)) return;
+    this.roundsDone.add(key);
+    const aud = audienceOf(this.size, epoch);
+    const ids = new Set(aud.map((v) => v.deviceId));
+    if (d0.votes.some((v) => v.epoch === epoch && v.roundId === roundId && ids.has(v.deviceId))) return; // simulated before a reload
+    // Everyone is in the room, even if the presenter skipped past the title screen.
+    const now = Date.now();
+    mutate(this.sessionId, (d) => { for (const v of aud) this.addPlayer(d, v.deviceId, v.nick, now); });
+    const delays = voteDelays(aud.length, windowMs, Math.random);
+    aud.forEach((v, i) => {
+      const ms = delays[i];
+      if (ms === null) return; // sits this round out
+      this.later(ms, epoch, () => mutate(this.sessionId, (d) => d.votes.push({
+        id: rid(d), sessionId: this.sessionId, epoch, roundId, deviceId: v.deviceId, nick: v.nick,
+        choice: pickChoice(v.skill, correct, Math.random), serverTs: Date.now()
+      })));
+    });
+  }
+
+  stopSimulation() {
+    this.timers.forEach((t) => clearTimeout(t));
+    this.timers.clear();
+  }
+
+  /** Runs f after ms, unless the simulation was stopped or the session was reset (new epoch) meanwhile. */
+  private later(ms: number, epoch: number, f: () => void) {
+    const t = setTimeout(() => { this.timers.delete(t); if (read(this.sessionId).epoch === epoch) f(); }, ms);
+    this.timers.add(t);
+  }
+
+  private addPlayer(d: Db, deviceId: string, nick: string, serverTs: number) {
+    if (!d.players.some((p) => p.deviceId === deviceId && p.epoch === d.epoch))
+      d.players.push({ id: rid(d), sessionId: this.sessionId, epoch: d.epoch, deviceId, nick, serverTs });
   }
 }
 

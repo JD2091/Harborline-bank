@@ -28,6 +28,12 @@ export interface PresenterBackend {
   purgeOldEpochs(): Promise<number>;
   /** Mock only: add n fake votes to a round. */
   simulate?(roundId: string, n: number): Promise<void>;
+  /** Demo only: n simulated voters join, spread over spreadMs. Once per epoch. */
+  startAudience?(n: number, spreadMs: number): void;
+  /** Demo only: the simulated audience votes in a round over the vote window. Once per epoch and round. */
+  simulateRound?(roundId: string, correct: Choice, windowMs: number): void;
+  /** Demo only: cancels votes and joins that are still scheduled. */
+  stopSimulation?(): void;
 }
 
 export interface VoterBackend {

@@ -51,6 +51,7 @@ function ModeBadge({ mode, onClick }: { mode: Mode; onClick: () => void }) {
     connecting: ["man", "Connecting…", "Connecting to UiPath"],
     signin: ["signin", "🔐 Sign in to go live", "Sign in with your UiPath account (needs the presenter folder role)"],
     live: ["live", "● LIVE", "Counting votes from the vote app. L switches to manual."],
+    demo: ["live", "▶ DEMO", "Demo mode: a simulated audience votes. Nothing is sent to UiPath."],
     degraded: ["degraded", "⚠ DEGRADED", "Data Fabric calls are failing. Votes may lag. Press L for manual (Zoom/Teams poll)."],
     manual: ["man", "MANUAL", "Type the counts from the Zoom/Teams poll. L returns to live."],
     offline: ["man", "OFFLINE · MANUAL", "Data Fabric unreachable. Click to retry."]
@@ -234,7 +235,7 @@ function Round({ r, i, n, d, actions, layers }: { r: StoryRound; i: number; n: n
         <h2>{strip(r.question)} <span className="votecount">{tot} vote{tot === 1 ? "" : "s"}</span>
           <button className={`votetimer ${left === 0 ? "done" : ""}`} title="Restart (R)" onClick={actions.restartVote}>{left}</button></h2>
         <Options r={r} d={d} mode="vote" actions={actions} />
-        <div className="hint">{d.live ? <>Voting is open in the vote app. Press <kbd>→</kbd> to close voting and reveal.</> : <>Manual mode: type the counts from the Zoom/Teams poll (or <kbd>1</kbd>–<kbd>4</kbd>). Press <kbd>→</kbd> to reveal.</>}</div>
+        <div className="hint">{d.live && cfg.demo ? <>Demo: the simulated audience is voting. Press <kbd>→</kbd> to close voting and reveal.</> : d.live ? <>Voting is open in the vote app. Press <kbd>→</kbd> to close voting and reveal.</> : <>Manual mode: type the counts from the Zoom/Teams poll (or <kbd>1</kbd>–<kbd>4</kbd>). Press <kbd>→</kbd> to reveal.</>}</div>
       </div>
     );
   }
@@ -396,6 +397,7 @@ function Help({ onClose }: { onClose: () => void }) {
       Manual: type counts on each option, or <kbd>1</kbd>–<kbd>4</kbd> +1 · <kbd>Shift</kbd>+<kbd>1</kbd>–<kbd>4</kbd> −1 · <kbd>0</kbd> clear round<br />
       <kbd>R</kbd> restart the {VOTE_SECS}s vote countdown (or click it)<br />
       <kbd>S</kbd> simulate 40 votes (test mode only, during a vote)<br />
+      Add <span className="mono">?demo</span> to the URL for a self-running demo with a simulated audience (<span className="mono">?demo=60</span> for 60 voters)<br />
       <kbd>X</kbd> twice quickly → reset the session (new epoch; phones rejoin)<br />
       <kbd>Shift</kbd>+<kbd>P</kbd> purge stored data from earlier sessions<br />
       <kbd>F</kbd> fullscreen · <kbd>Esc</kbd> close<br />

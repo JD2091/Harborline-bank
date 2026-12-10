@@ -18,6 +18,8 @@ export type BackendKind = "datafabric" | "mock";
 
 export interface PflConfig {
   backend: BackendKind;
+  /** Self-running demo (?demo or ?demo=N): mock backend plus a simulated audience of N voters. */
+  demo?: { audience: number };
   sessionId: string;
   /** Data Fabric folder that holds the three entities (folder-scoped entities are required for public apps). */
   folderKey?: string;
@@ -30,11 +32,25 @@ export interface PflConfig {
   poll: { stateVote: number; stateIdle: number; votes: number; players: number };
 }
 
+export const DEMO_AUDIENCE = { default: 30, min: 5, max: 200 };
+
+/** Parses the raw `demo` URL parameter: null (absent) → no demo; "" or not a number → default size; N → clamped. */
+export function parseDemo(raw: string | null | undefined): PflConfig["demo"] {
+  if (raw === null || raw === undefined) return undefined;
+  const n = Math.floor(Number(raw));
+  const audience = raw.trim() === "" || !Number.isFinite(n) ? DEMO_AUDIENCE.default : Math.min(DEMO_AUDIENCE.max, Math.max(DEMO_AUDIENCE.min, n));
+  return { audience };
+}
+
 export function loadConfig(): PflConfig {
-  const backend = (param("backend") ?? env.VITE_PFL_BACKEND ?? meta("pfl-backend") ?? "datafabric") as BackendKind;
+  // `?demo` has no value, so read it with get() (param() turns "" into undefined).
+  const demo = parseDemo(typeof location === "undefined" ? null : new URLSearchParams(location.search).get("demo"));
+  const backend = demo ? "mock" : ((param("backend") ?? env.VITE_PFL_BACKEND ?? meta("pfl-backend") ?? "datafabric") as BackendKind);
   return {
     backend: backend === "mock" ? "mock" : "datafabric",
-    sessionId: param("session") ?? env.VITE_PFL_SESSION_ID ?? meta("pfl-session-id") ?? "amer-2027",
+    demo,
+    // The demo keeps its own session so its browser data never mixes with a ?backend=mock rehearsal.
+    sessionId: param("session") ?? (demo ? "demo" : env.VITE_PFL_SESSION_ID ?? meta("pfl-session-id") ?? "amer-2027"),
     folderKey: env.VITE_PFL_FOLDER_KEY ?? meta("folder-key"),
     entities: {
       session: env.VITE_PFL_ENTITY_SESSION ?? "PflSession",
