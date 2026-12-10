@@ -9,7 +9,7 @@ Public coded apps can only be deployed through a **Solution**. Both apps and the
 | `presenter/` | Coded app (AppV2) | `apps/presenter/dist`, user sign-in, routing name `harborline-presenter`. Also carries the cheat sheet as `cheatsheet.html` |
 | `vote/` | Coded app (AppV2) | `apps/vote/dist`, **public**, routing name `harborline-voter`. `bindings_v2.json` declares the 3 entities in folder `.` |
 
-The cheat sheet is not a separate app: the presenter build emits it as `cheatsheet.html` (rendered from the story by `tools/cheatsheet.mjs`), so it is served at `<presenter URL>/cheatsheet.html`. Coded app files are served **without sign-in** (sign-in happens inside the presenter app), so the cheat sheet, like the presenter's own code, can be opened by anyone who guesses the URL. This was accepted for the webinar (9 Dec 2026). Share the link only from the close slide.
+The cheat sheet is not a separate app: the presenter build emits it as `cheatsheet.html` (rendered from the story by `tools/cheatsheet.mjs`), so it is served at `<presenter URL>/cheatsheet.html`. Coded app files are served **without sign-in** (sign-in happens inside the presenter app), so the cheat sheet, like the presenter's own code, can be opened by anyone who guesses the URL. This was accepted for the webinar (7 Dec 2026). Share the link only from the close slide.
 
 Each app's `source/dist` is a copy of the app's build, made by `npm run solution:stage`; it is gitignored. The entity schemas live in `resources/solution_folder/entity/native/*.json`. Change them with `uip df entities update <Name> --local`, never by hand.
 

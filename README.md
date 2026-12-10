@@ -123,18 +123,24 @@ uip tools install df
 uip login --organization <org> --tenant <tenant>
 ```
 
-### 3. Point the apps at your tenant
-1. In **`apps/vote/public/uipath.json`** and **`apps/presenter/uipath.json`**, set `orgName` and `tenantName` to yours, and set `baseUrl` to `https://cloud.uipath.com`.
-2. Choose the two app URLs (routing names). This guide uses `harborline-voter` and `harborline-presenter`; you set them in the deploy config in step 6. Check that they're free in your org:
+### 3. Choose the app URLs
+1. Choose the two app URLs (routing names). This guide uses `harborline-voter` and `harborline-presenter`; you set them in the deploy config in step 6. Check that they're free in your org:
    ```bash
    uip codedapp validate --path-name harborline-voter
    uip codedapp validate --path-name harborline-presenter
    ```
-3. Create **`apps/presenter/.env.production`** with the public vote URL, which the presenter shows as a link and a QR code:
+2. Create **`apps/presenter/.env.production`** with the public vote URL, which the presenter shows as a link and a QR code:
    ```
    VITE_PFL_VOTE_URL=https://<org>.uipath.host/harborline-voter/
    ```
    `npm run build` picks this file up automatically. It holds a public URL only, never a secret, and git ignores it.
+
+You don't need to edit either `uipath.json` to deploy. The build bakes their values into the page, but when UiPath serves a deployed app it replaces them with the deployment's own:
+- org, tenant and base URL come from where you deploy
+- the client id comes from `externalClientId` (step 6)
+- the redirect URI comes from the routing name
+
+Two things in the files do matter. The deploy reads `scope` and the `access` list from `apps/vote/public/uipath.json`, so keep those as they are. And the `orgName`, `tenantName`, `baseUrl`, `clientId` and `redirectUri` values are only used by `npm run dev:presenter` / `dev:vote` against a real tenant. For that, set the presenter's `clientId` to the presenter external app's client id, and add `http://localhost:5173/` to that external app's redirect URIs.
 
 ### 4. One-time tenant setup
 **Two external applications** (Admin → External Applications, or the CLI):
