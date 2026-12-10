@@ -374,15 +374,14 @@ function Options({ r, d, mode, actions }: { r: StoryRound; d: Derived; mode: "vo
   );
 }
 
-/** Demo clip: tries media/<name>.mp4, then .gif, then shows a placeholder slot. */
+/** Demo clip: plays media/<name>.mp4, or shows a placeholder slot if it's missing. */
 function Demo({ name }: { name: string }) {
-  const [stage, setStage] = useState<"mp4" | "gif" | "none">("mp4");
+  const [stage, setStage] = useState<"mp4" | "none">("mp4");
   useEffect(() => setStage("mp4"), [name]);
   const base = `media/${name}`;
   return (
     <div className="demo-overlay">
-      {stage === "mp4" && <video key="v" src={`${base}.mp4`} autoPlay loop muted playsInline onError={() => setStage("gif")} />}
-      {stage === "gif" && <img key="g" src={`${base}.gif`} alt="" onError={() => setStage("none")} />}
+      {stage === "mp4" && <video key="v" src={`${base}.mp4`} autoPlay loop muted playsInline onError={() => setStage("none")} />}
       {stage === "none" && <div className="demo-missing"><div className="kicker">Demo slot</div><h3>Recording pending: {name}</h3><p className="muted">Add apps/presenter/public/media/{name}.mp4</p></div>}
     </div>
   );

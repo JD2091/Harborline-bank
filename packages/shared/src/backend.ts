@@ -81,7 +81,6 @@ export class HealthTracker {
   private subs = new Set<(h: Health) => void>();
   private cur: Health = "live";
   constructor(initial: Health = "live") { this.cur = initial; }
-  get value() { return this.cur; }
   report(ok: boolean) { this.fails = ok ? 0 : this.fails + 1; this.set(this.fails >= 2 ? "degraded" : "live"); }
   set(h: Health) { if (h !== this.cur) { this.cur = h; this.subs.forEach((f) => f(h)); } }
   on(cb: (h: Health) => void): Unsub { this.subs.add(cb); cb(this.cur); return () => this.subs.delete(cb); }

@@ -46,7 +46,7 @@ export interface StoryRound {
   question: string;
   options: Record<Choice, StoryOption>;
   correct: Choice;
-  /** Base name of a file in apps/presenter/public/media (".mp4" is tried first, then ".gif"). */
+  /** Base name of an MP4 in apps/presenter/public/media (the presenter loads "<demo>.mp4"). */
   demo?: string;
   why: string[];
   twist: { p: string; a: string; d: string };

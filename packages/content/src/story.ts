@@ -1,17 +1,16 @@
 /* ============================================================
-   STORY CONTENT: DRAFT FOR REVIEW. Nothing here is final.
+   STORY CONTENT.
    Imported ONLY by the presenter and the cheat sheet. The public vote
    app must never import this package (tools/check-no-leak.mjs fails the
    build if answers show up in the vote bundle).
 
    The bank, its people and its numbers are fictional.
-   Product descriptions are kept at the level of the Mumbai session
-   (UiPath announcements as of Nov 2026) and need a product-marketing check.
+   Product descriptions reflect UiPath announcements as of Nov 2026.
    Correct answers are spread across A–D: B, C, A, D, B, C, A, D.
    ============================================================ */
 import type { Story } from "@pfl/shared";
 
-const BANK = "Harborline Bank"; // WORKING NAME, verify
+const BANK = "Harborline Bank";
 const COO = "Dana Whitfield · COO";
 
 export const story: Story = {

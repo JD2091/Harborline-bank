@@ -2,8 +2,7 @@
    - Presenter: a normal coded app, so the signed-in presenter (UiPath SSO)
      has full read/write on the folder's entities.
    - Voter: a PUBLIC coded app (preview), so it can only add and read records.
-     It reads the session record and adds Vote and Player records.
-   Things to confirm in the Week 1 spike are marked VERIFY. */
+     It reads the session record and adds Vote and Player records. */
 import { UiPath } from "@uipath/uipath-typescript/core";
 import { Entities, LogicalOperator, QueryFilterOperator } from "@uipath/uipath-typescript/entities";
 import { getDeviceId, HealthTracker, poll, safeLocalStorage, type PresenterBackend, type Unsub, type VoterBackend } from "./backend";
@@ -15,7 +14,8 @@ type Filter = { fieldName: string; operator: QueryFilterOperator; value: string 
 
 const eq = (fieldName: string, value: string | number): Filter => ({ fieldName, operator: QueryFilterOperator.Equals, value: String(value) });
 
-/** VERIFY: the system field name for a record's creation/update time (the SDK docs show both spellings). */
+/** A record's server creation/update time. Data Fabric returns CreateTime/UpdateTime
+ *  (see datafabric.test.ts); the other spellings the SDK docs mention are accepted too. */
 export function serverTime(r: Record<string, unknown>, kind: "create" | "update" = "create"): number {
   const keys = kind === "create" ? ["CreateTime", "createTime", "CreatedTime", "createdTime"] : ["UpdateTime", "updateTime", "UpdatedTime", "updatedTime"];
   for (const k of keys) { const v = r[k]; if (v) { const t = Date.parse(String(v)); if (!Number.isNaN(t)) return t; } }
