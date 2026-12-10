@@ -42,7 +42,7 @@ The answers aren't listed here so this page doesn't spoil the game. Presenters c
 | App | Used by | Type |
 |---|---|---|
 | `apps/presenter` | The presenter, screen-shared | Coded app with **UiPath sign-in**. Reads and writes the session data |
-| `apps/vote` | Attendees, on a phone or in a browser tab | **Public** coded app (preview): no sign-in. It can only add votes and read the current state |
+| `apps/vote` | Attendees, on a phone or in a browser tab | **Public** coded app (preview): no sign-in. It can only add votes and nicknames and read the current state |
 | Cheat sheet | Attendees, at the close | One HTML page built into the presenter at `<presenter URL>/cheatsheet.html`. It contains **every answer**, so share the link only at the close |
 
 ```
@@ -67,9 +67,11 @@ Add `?demo` to the presenter URL to run the whole story with a **simulated audie
 https://csamerhub.staging.uipath.host/harborline-presenter/?demo
 ```
 
-- On the title slide, about 30 simulated attendees join over a few seconds. The badge shows **▶ DEMO**.
+- On the title slide, 30 simulated attendees join over about 12 seconds (any stragglers join when the first vote opens). The badge shows **▶ DEMO**.
 - On each vote step, their votes arrive over the countdown. Most pick the best fit, but not all, so the reveal, room score, map and leaderboard work as in a live session.
-- Press **→** to step through and **?** for the keys. **S** adds a burst of 40 extra votes. **X X** starts over. `?demo=60` sets the audience size (5–200).
+- Press **→** to step through and **?** for the keys. `?demo=60` sets the audience size (5–200).
+- **S** casts a burst of random votes from 40 simulated devices. These include the demo audience, so with the default 30 it re-casts their votes and adds 10 new voters.
+- **X X** clears all votes and players, and the audience joins again. You stay on the current slide; press **Home** to go back to the title.
 - Everything stays in your browser. No sign-in, nothing is sent to UiPath, and the live session is never touched.
 - The QR code and vote link on the title slide are the real ones. They don't feed the demo; they're there so the screen looks the way it does on the day.
 
@@ -79,7 +81,7 @@ Anyone with the link can open it, so it's safe to share with colleagues at any t
 
 Mock mode runs the whole session in one browser. Browser `localStorage` stands in for Data Fabric.
 
-**You need** Node.js 22.6 or later (Node 24 recommended) and npm.
+**You need** Node.js 22.18 or later on the 22 line, or Node 24 or later (24 recommended), and npm. Node 23 and 25 aren't supported by the test runner. The build tools load TypeScript files directly, which older 22.x releases can't do without a flag.
 
 ```bash
 npm install
@@ -89,10 +91,12 @@ npm run mock:presenter   # terminal 2: presenter on :5173
 
 1. Open **http://localhost:5173**: this is the presenter.
 2. Open **http://localhost:5173/vote/?backend=mock** in a few more tabs of **the same browser**. Each tab acts as one attendee's phone.
-3. Press **→** to step through the story. During a vote, press **S** to add 40 simulated votes.
+3. Press **→** to step through the story. During a vote, press **S** to cast votes from 40 simulated devices.
 4. Open **http://localhost:5173/cheatsheet.html** to see the take-home page with every answer.
 
-**Presenter keys:** `→`/`Space` next · `←` back · `L` live ↔ manual · `1–4` +1 vote (manual) · `R` restart timer · `S` simulate (mock) · `X X` reset · `Shift+P` purge old data · `F` fullscreen · `?` help
+**Presenter keys:** `→`/`Space`/`PageDown` next · `←`/`PageUp` back · `Home` title slide · `L` live ↔ manual · `1–4` +1 vote and `Shift+1–4` −1 vote (manual) · `0` clear the round's counts (manual) · `R` restart timer · `S` simulate (mock) · `X X` reset · `Shift+P` purge earlier sessions' data · `F` fullscreen · `?` help · `Esc` close help
+
+You can also click the mode badge to switch live ↔ manual (or to sign in, when signed out), click the timer to restart it, and click a stage in the journey bar to jump to that round.
 
 ---
 
@@ -121,7 +125,7 @@ uip login --organization <org> --tenant <tenant>
 
 ### 3. Point the apps at your tenant
 1. In **`apps/vote/public/uipath.json`** and **`apps/presenter/uipath.json`**, set `orgName` and `tenantName` to yours, and set `baseUrl` to `https://cloud.uipath.com`.
-2. Choose the two app URLs (routing names). The defaults are `harborline-voter` and `harborline-presenter`. Check that they're free in your org:
+2. Choose the two app URLs (routing names). This guide uses `harborline-voter` and `harborline-presenter`; you set them in the deploy config in step 6. Check that they're free in your org:
    ```bash
    uip codedapp validate --path-name harborline-voter
    uip codedapp validate --path-name harborline-presenter
@@ -156,7 +160,7 @@ uip or roles update <presenter role key> --add-permissions "EntityRecords.View,E
 ### 5. Build, pack and publish
 ```bash
 npm run build                 # builds presenter (with the cheat sheet) and vote, then checks no answers leaked into the vote app
-npm run solution:stage        # copies both builds into solution/ProductFitLive
+npm run solution:stage        # replaces solution/ProductFitLive/<app>/source/dist with apps/<app>/dist
 cd solution/ProductFitLive
 uip solution pack . ./output --version 1.0.0
 uip solution publish ./output/ProductFitLive_1.0.0.zip --wait
@@ -212,7 +216,7 @@ uip solution deploy upgrade <deployment key> --version 1.0.1
 
 ## Demo clips
 
-The demo clips are committed as MP4s in `apps/presenter/public/media/`, one for each name below. The presenter tries `<name>.mp4` first, then `<name>.gif`; if neither exists, that round's demo step shows a "Recording pending" placeholder.
+The demo clips are committed as MP4s in `apps/presenter/public/media/`, one for each name below. The presenter plays `<name>.mp4`; if the file is missing, that round's demo step shows a "Recording pending" placeholder. A round with no demo name skips the demo step.
 
 `cartographer` · `delegate_stitched` · `ixp` · `api_workflows_v4` · `agent_builder` · `maestro` · `aitl` · `testcloud`
 
@@ -230,24 +234,28 @@ The full checklist is in [docs/RUNBOOK.md](docs/RUNBOOK.md). The essentials:
 - Use **Copy link for chat** on the title slide to paste the vote link into Zoom or Teams. Re-post it as people join.
 - If the badge turns **⚠ DEGRADED**, press **L** for manual mode, run a native Zoom/Teams poll and type in the counts. The story carries on.
 - Share the cheat sheet link only from the close slide.
-- After the event, press **Shift+P** to delete old session data.
+- **Shift+P** deletes data from earlier sessions only, not the one in progress. To clear an event's data, press it at the next session or after an **X X** reset.
 
 ---
 
 ## Make it your own
 
-- **The story:** everything is in [packages/content/src/story.ts](packages/content/src/story.ts): bank, personas, rounds, options, answers, twists and demo names. The presenter and the cheat sheet both read from it. Unit tests check its shape and that the answers are spread across A–D.
+- **The story:** everything is in [packages/content/src/story.ts](packages/content/src/story.ts): bank, personas, rounds, options, answers, twists and demo names. The presenter and the cheat sheet both read from it. Unit tests check its shape and that no letter is the right answer in more than a third of the rounds. A few fixed headings are written in the apps instead: the title slide, "Meet our company" and the leaderboard title in [apps/presenter/src/views.tsx](apps/presenter/src/views.tsx), and the vote app's welcome text in [apps/vote/src/App.tsx](apps/vote/src/App.tsx). The title slide says "Eight decisions", so update it if you change the number of rounds. The story's types are in [packages/shared/src/story.ts](packages/shared/src/story.ts), kept separate so the vote app can use them without the answers.
 - **The cheat sheet layout:** [apps/cheatsheet/cheatsheet.html](apps/cheatsheet/cheatsheet.html). The round data is filled in from the story at build time.
 - **Look and feel:** colours and type are in [packages/shared/src/theme.css](packages/shared/src/theme.css). The logo is [packages/shared/src/uipath-logo.svg](packages/shared/src/uipath-logo.svg).
-- **Settings:** build-time `VITE_PFL_*` variables are read first, then `uipath.json` meta tags, then defaults ([packages/shared/src/config.ts](packages/shared/src/config.ts)):
+- **Settings:** build-time `VITE_PFL_*` variables, set in a `.env.<mode>` file. Most are read in [packages/shared/src/config.ts](packages/shared/src/config.ts), where a `uipath.json` meta tag (marked "meta" below) is the fallback before the default. `?backend=mock` and `?session=<id>` in the page URL override the build settings. `?demo` always uses the mock backend and its own `demo` session.
 
-| Variable | Meaning |
-|---|---|
-| `VITE_PFL_VOTE_URL` | Public vote URL shown as a link and QR code on the presenter |
-| `VITE_PFL_SESSION_ID` | Session id (default `amer-2027`) |
-| `VITE_PFL_VOTE_SECS` | Vote countdown (default 45 s, which allows for stream delay) |
-| `VITE_PFL_FOLDER_KEY` | Data Fabric folder. Leave it unset when deployed: the platform supplies it |
-| `VITE_PFL_PRIVACY_URL`, `VITE_PFL_RETENTION_DAYS` | Vote app footer |
+| Variable | Meaning | Default |
+|---|---|---|
+| `VITE_PFL_VOTE_URL` | Public vote URL shown as a link and QR code on the presenter. **Set it for every deployed build**, or the QR code points at localhost | meta, then `http://localhost:5174/` |
+| `VITE_PFL_SESSION_ID` | Session id | meta, then `amer-2027` |
+| `VITE_PFL_BACKEND` | `datafabric` or `mock` | meta, then `datafabric` |
+| `VITE_PFL_FOLDER_KEY` | Data Fabric folder. Leave it unset when deployed: the platform supplies it | meta |
+| `VITE_PFL_CHEATSHEET_URL` | Cheat sheet link shown at the close | meta, then `cheatsheet.html` next to the presenter |
+| `VITE_PFL_ENTITY_SESSION`, `_VOTE`, `_PLAYER` | Data Fabric entity names | `PflSession`, `PflVote`, `PflPlayer` |
+| `VITE_PFL_POLL_STATE_VOTE_MS`, `_STATE_IDLE_MS`, `_VOTES_MS`, `_PLAYERS_MS` | Polling intervals | 2000, 5000, 1500, 5000 |
+| `VITE_PFL_VOTE_SECS` | Vote countdown, presenter only ([setup.ts](apps/presenter/src/setup.ts)). 45 s allows for stream delay | 45 |
+| `VITE_PFL_PRIVACY_URL`, `VITE_PFL_RETENTION_DAYS` | Vote app footer ([App.tsx](apps/vote/src/App.tsx)) | UiPath privacy policy, 30 |
 
 ---
 
@@ -262,9 +270,13 @@ The full checklist is in [docs/RUNBOOK.md](docs/RUNBOOK.md). The essentials:
 ## Checks
 
 ```bash
-npm test           # unit tests: tally, leaderboard, navigation, nicknames, story checks
+npm test           # unit tests: tally, leaderboard, navigation, nicknames, story checks, demo audience, Data Fabric field mapping
 npm run typecheck
 npm run build      # builds both apps, then fails if any answer text is in the public vote bundle
 npm run e2e        # headless browser: presenter + 3 voters play a round in mock mode
 npm run loadtest   # optional: simulated voters against a real tenant (see tools/loadtest/simulate.mjs)
 ```
+
+`npm run e2e` starts its own servers on ports 5173 and 5174, so stop any `mock:*` servers first. It needs Playwright's browser, installed once with `npx playwright install chromium`.
+
+Other scripts: `npm run dev:presenter` and `npm run dev:vote` run the apps against a real tenant instead of the mock. `npm run build:staging` builds with `apps/presenter/.env.staging` for the staging tenant.
