@@ -212,13 +212,13 @@ uip solution deploy upgrade <deployment key> --version 1.0.1
 
 ## Demo clips
 
-The demo clips aren't in the repo. Without them, each round's demo step shows a "Recording pending" placeholder. To add them, put a file in `apps/presenter/public/media/` for each name below. The presenter tries `<name>.mp4` first, then `<name>.gif`.
+The demo clips are committed as MP4s in `apps/presenter/public/media/`, one for each name below. The presenter tries `<name>.mp4` first, then `<name>.gif`; if neither exists, that round's demo step shows a "Recording pending" placeholder.
 
 `cartographer` · `delegate_stitched` · `ixp` · `api_workflows_v4` · `agent_builder` · `maestro` · `aitl` · `testcloud`
 
-Use MP4s: GIFs are large, so git ignores them. To convert a GIF with ffmpeg:
+To replace a clip, record it as a GIF and convert it to MP4 with ffmpeg, then commit the MP4. GIFs are large (about 10x the MP4), so git ignores them.
 ```bash
-ffmpeg -i maestro.gif -movflags +faststart -pix_fmt yuv420p -vf "scale='min(1600,iw)':-2,fps=15" -c:v libx264 -crf 28 maestro.mp4
+ffmpeg -i maestro.gif -movflags +faststart -pix_fmt yuv420p -vf "scale='min(1600,trunc(iw/2)*2)':-2,fps=15" -c:v libx264 -crf 28 maestro.mp4
 ```
 
 ---
