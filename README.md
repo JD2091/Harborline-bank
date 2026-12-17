@@ -24,7 +24,7 @@ The audience helps her decide, one problem at a time:
 | 2 | Desktop | Mark Ray, Senior Loan Officer | Every morning he stitches his pipeline together from the CRM, the loan system and his inbox, by hand. |
 | 3 | Documents | Dana, COO | Underwriters spend the first two days of every loan re-typing numbers from a 90-page PDF packet. |
 | 4 | Connect | Dana, COO | A rate lock changes in the loan system, but the CRM and the core still show the old one. |
-| 5 | Build | Dana, COO | 6,000 card disputes a month, each with a regulatory deadline, and triage eats half the team's time. |
+| 5 | Build | Dana, COO | About 600 underwriting exceptions a month, each judged against credit policy and investor guidelines, and triage eats half the senior underwriters' time. |
 | 6 | Orchestrate | Dana, COO | The pieces are faster now, but the 34-day mortgage journey still gets lost between teams. |
 | 7 | Govern | Elena Park, Chief Risk Officer | Which model saw customer data? Can an agent grant credit on its own? Prove it to the examiners. |
 | 8 | Test & Scale | Dana, COO | The last core upgrade broke 31 automations and stopped wire processing for a day. |

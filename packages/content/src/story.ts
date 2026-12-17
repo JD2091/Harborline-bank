@@ -134,33 +134,33 @@ export const story: Story = {
       }
     },
     {
-      id: "build", stage: "Build", title: "Card disputes need a brain",
+      id: "build", stage: "Build", title: "Underwriting exceptions need a brain",
       who: COO,
-      quote: "Six thousand card disputes a month, regulatory deadlines on every one, and my team spends <b>half their time deciding which pile</b> each goes in.",
-      facts: ["Each dispute arrives with a <b>cardholder statement, transaction data and merchant documents</b>", "3 outcomes: <b>provisional credit</b> (small, clear-cut), <b>investigate</b>, or <b>send to fraud</b>", "Decisions need <b>reasons</b> an auditor can read", "<b>Regulatory deadlines</b> apply to every case"],
-      question: `How should ${BANK} <span>build</span> dispute triage?`,
+      quote: "About six hundred loans a month fall outside standard guidelines: a high debt-to-income ratio, a thin file, a self-employed borrower. My senior underwriters spend <b>half their time deciding which pile</b> each one goes in.",
+      facts: ["Each exception arrives with the <b>loan file, the extracted income and asset data, the appraisal and the borrower's letter of explanation</b>", "3 outcomes: <b>approve with conditions</b> (strong compensating factors), <b>request more information</b>, or <b>escalate to a senior underwriter</b>", "Recommendations need <b>reasons</b> an examiner can read", "Every case is judged against <b>bank credit policy and investor guidelines</b>"],
+      question: `How should ${BANK} <span>build</span> exception triage?`,
       options: {
-        A: { l: "An if-else rules engine in an RPA bot", s: "Hard-code every condition", c: "It can't read a cardholder's free-text story or a merchant's receipt. The rule list grows forever." },
-        B: { l: "An agent built in Agent Builder", s: "Low-code agent + documents + policy knowledge + evaluations", c: "It reads the evidence, checks it against card-network and bank policy, decides with reasons, and comes with evaluation sets and guardrails." },
-        C: { l: "Delegate on each analyst's desktop", s: "Everyone gets their own assistant", c: "Six thousand cases a month is a shared production workload, not one person's productivity." },
+        A: { l: "An if-else rules engine in an RPA bot", s: "Hard-code every condition", c: "It can't read a borrower's letter of explanation or judge whether a gap in employment is a real risk. The rule list grows forever." },
+        B: { l: "An agent built in Agent Builder", s: "Low-code agent + documents + policy knowledge + evaluations", c: "It reads the file, checks it against credit policy and investor guidelines, recommends an outcome with reasons, and comes with evaluation sets and guardrails. An underwriter makes the final call." },
+        C: { l: "Delegate on each underwriter's desktop", s: "Everyone gets their own assistant", c: "Six hundred exceptions a month is a shared production workload, not one person's productivity." },
         D: { l: "A chatbot prompt in a spreadsheet", s: "Quick and cheap", c: "No governance, no audit trail, no evaluations. The Chief Risk Officer will not be pleased." }
       },
       correct: "B", demo: "agent_builder",
-      why: ["<b>Rules or judgment?</b> Unstructured evidence + decisions that need reasons → an agent.", "Autopilot can draft the agent's prompts, tools, evaluation sets and guardrails in Studio Web.", "Policies are used as context, so the agent cites the rule behind each decision."],
+      why: ["<b>Rules or judgment?</b> Unstructured evidence + decisions that need reasons → an agent.", "Autopilot can draft the agent's prompts, tools, evaluation sets and guardrails in Studio Web.", "Policies are used as context, so the agent cites the guideline behind each recommendation, and an underwriter signs off."],
       twist: { p: `${BANK}'s digital team are pro-code developers. They live in VS Code and git and want CI/CD for everything.`, a: "Build the same agent with coding agents", d: "Low-code and coded UiPath agents can now be built entirely from a coding agent such as Claude Code, Codex or Cursor, working from the terminal." },
-      pieces: [{ n: "Dispute Triage Agent", s: "Agent Builder", L: 1 }, { n: "Coded agents", s: "Via coding agents", L: 1, tw: true }],
+      pieces: [{ n: "Exception Triage Agent", s: "Agent Builder", L: 1 }, { n: "Coded agents", s: "Via coding agents", L: 1, tw: true }],
       scene: {
-        stats: [{ n: "6,000", l: "disputes a month" }, { n: "3", l: "possible outcomes" }, { n: "Every", l: "case on a regulatory clock" }],
+        stats: [{ n: "600", l: "exceptions a month" }, { n: "3", l: "possible outcomes" }, { n: "Every", l: "case judged against policy" }],
         viz: {
-          kind: "tree", caption: "Every dispute, sorted by hand", root: "6,000 disputes a month", decision: "Which pile? Decided by hand",
-          leaves: [{ l: "Provisional credit", n: "3,300", note: "Small, clear-cut" }, { l: "Investigate", n: "2,100", note: "Evidence to review", hot: true }, { l: "Send to fraud", n: "600", note: "Suspected fraud" }]
+          kind: "tree", caption: "Every exception, sorted by hand", root: "600 exceptions a month", decision: "Which pile? Decided by hand",
+          leaves: [{ l: "Approve with conditions", n: "330", note: "Strong compensating factors" }, { l: "Request more info", n: "210", note: "Evidence to review", hot: true }, { l: "Escalate", n: "60", note: "Senior underwriter" }]
         }
       }
     },
     {
       id: "orchestrate", stage: "Orchestrate", title: "From application to funding",
       who: COO,
-      quote: "Documents are fast now, disputes are triaged. But a mortgage is still a <b>34-day journey</b>, and it <b>gets lost between teams</b>.",
+      quote: "Documents are fast now, exceptions are triaged. But a mortgage is still a <b>34-day journey</b>, and it <b>gets lost between teams</b>.",
       facts: ["Application → <b>document extraction</b> → <b>underwriting</b> (a person) → <b>appraisal</b> (a third party, days) → <b>conditional approval</b> → <b>closing</b> → funding", "Each loan runs for <b>weeks</b>", "Needs <b>SLAs, escalations</b> and an exam-ready audit trail", "Business teams want to <b>see and change</b> the flow themselves"],
       question: "What ties the <span>whole journey</span> together?",
       options: {
